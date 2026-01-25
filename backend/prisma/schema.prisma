@@ -5,7 +5,7 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
   url      = env("DATABASE_URL")
 }
 
@@ -272,7 +272,7 @@ model JobExpense {
   amount          Decimal?  @map("expense_amount") @db.Decimal(10, 2)
   expenseDate     DateTime? @map("expense_date")
   submittedById   BigInt    @map("expense_submitted_by_engineer_id")
-  expenseDocs     Bytes?    @map("expense_docs") @db.ByteA // mapped from MEDIUMBLOB
+  expenseDocs     Bytes?    @map("expense_docs") @db.LongBlob // mapped from MEDIUMBLOB
   createdAt       DateTime  @default(now()) @map("created_at")
 
   job           Job                  @relation(fields: [jobNo], references: [jobNo], onDelete: Cascade)
